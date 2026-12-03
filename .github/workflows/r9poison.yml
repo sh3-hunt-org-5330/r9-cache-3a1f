@@ -1,0 +1,10 @@
+name: r9poison
+on: [deployment]
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir -p p && echo "POISON-from-deployment-$GITHUB_RUN_ID" > p/x
+          npm i --no-save @actions/cache@4 >/dev/null 2>&1
+          node -e "require('@actions/cache').saveCache(['p'],'r9-poison-key').then(id=>console.log('R9SAVE id',id)).catch(e=>console.log('R9SAVE err',e.message))"
